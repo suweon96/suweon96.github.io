@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>마침 앱 받기</title>
+<meta name="description" content="마침 냉장고에 있던 재료로 한 끼. 아이폰은 App Store, 안드로이드는 Google Play에서 받아요.">
+<meta property="og:title" content="마침 앱 받기">
+<meta property="og:description" content="마침 냉장고에 있던 재료로 한 끼">
+<meta property="og:image" content="https://suweon96.github.io/icon.png">
+<meta name="theme-color" content="#1c1e24">
+<link rel="icon" href="/icon.png">
+<style>
+  :root { --bg:#1c1e24; --card:#262931; --line:#343843; --ink:#f5f6f8; --sub:#9aa1ad; --orange:#ff6a1a; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { height:100%; }
+  body { font-family:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+         background:var(--bg); color:var(--ink); word-break:keep-all; -webkit-font-smoothing:antialiased;
+         display:flex; align-items:center; justify-content:center; min-height:100vh; min-height:100dvh; }
+  main { width:100%; max-width:380px; padding:40px 24px; text-align:center; }
+  .icon { width:96px; height:96px; border-radius:24px; box-shadow:0 10px 30px rgba(0,0,0,.35); }
+  h1 { font-size:28px; font-weight:800; letter-spacing:-0.5px; margin-top:22px; }
+  .lead { font-size:16px; color:var(--sub); margin-top:8px; }
+  .lead em { font-style:normal; color:var(--orange); font-weight:700; }
+  .status { font-size:14px; color:var(--sub); margin-top:28px; min-height:20px; }
+  .buttons { display:grid; gap:12px; margin-top:16px; }
+  .btn { display:flex; align-items:center; gap:14px; padding:16px 20px; border-radius:16px; text-decoration:none;
+         background:var(--card); border:1px solid var(--line); color:var(--ink); text-align:left; transition:transform .1s; }
+  .btn:active { transform:scale(.98); }
+  .btn.primary { background:var(--orange); border-color:var(--orange); color:#fff; }
+  .btn svg { width:28px; height:28px; flex:none; }
+  .btn .t small { display:block; font-size:12px; opacity:.75; }
+  .btn .t b { display:block; font-size:17px; font-weight:700; }
+  .btn.soon { opacity:.55; cursor:default; }
+  .notice { display:none; margin-top:16px; padding:14px 16px; border-radius:14px; background:var(--card);
+            border:1px solid var(--line); font-size:14px; line-height:1.55; color:var(--ink); }
+  .notice.show { display:block; }
+  footer { margin-top:36px; font-size:12px; color:#6b7180; }
+  footer a { color:inherit; }
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="/icon.png" alt="마침 앱 아이콘" width="96" height="96">
+  <h1>마침</h1>
+  <p class="lead"><em>마침</em> 냉장고에 있던 재료로 한 끼</p>
+
+  <p class="status" id="status">&nbsp;</p>
+
+  <div class="buttons">
+    <a class="btn" id="btn-ios" href="https://apps.apple.com/kr/app/id6844810223" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.88 1.15 9.13.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.78.74 2.99.72 1.24-.02 2.02-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.39-.92-2.41-3.65zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>
+      <span class="t"><small>아이폰</small><b>App Store</b></span>
+    </a>
+    <a class="btn soon" id="btn-android" href="#" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.2c-.23.25-.37.63-.37 1.12v17.36c0 .49.14.87.37 1.12l.06.06L13.4 12.1v-.2L3.66 2.14l-.06.06zM16.65 15.35l-3.25-3.25v-.2l3.25-3.25.07.04 3.85 2.19c1.1.62 1.1 1.64 0 2.27l-3.85 2.19-.07.01zM16.72 15.34L13.4 12 3.6 21.8c.36.38.96.43 1.63.05l11.49-6.51M16.72 8.66L5.23 2.15c-.67-.38-1.27-.33-1.63.05L13.4 12l3.32-3.34z"/></svg>
+      <span class="t"><small id="android-sub">안드로이드 · 곧 오픈</small><b>Google Play</b></span>
+    </a>
+  </div>
+
+  <p class="notice" id="notice">안드로이드는 현재 구글플레이 마지막 심사 중입니다 (며칠 내 오픈 예정)</p>
+
+  <footer><a href="/">마침 소개 보기</a></footer>
+</main>
+
+<script>
+  // ================================================================
+  // ★ 구글 통과되면 여기 한 줄만 바꾸면 돼요 ★
+  //   false → 안드로이드는 "심사 중" 안내만 보여요 (지금)
+  //   true  → 안드로이드도 Google Play로 자동 이동하고, 버튼도 켜져요
+  var ANDROID_LIVE = false;
+  // ================================================================
+
+  var IOS_URL = "https://apps.apple.com/kr/app/id6844810223";
+  var PLAY_URL = "https://play.google.com/store/apps/details?id=com.machim.recipe";
+
+  var ua = navigator.userAgent || "";
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) ||
+              (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1); // 아이패드(데스크톱 모드)
+  var isAndroid = /Android/i.test(ua);
+
+  var statusEl = document.getElementById("status");
+  var btnIOS = document.getElementById("btn-ios");
+  var btnAndroid = document.getElementById("btn-android");
+  var notice = document.getElementById("notice");
+
+  if (ANDROID_LIVE) {
+    btnAndroid.href = PLAY_URL;
+    btnAndroid.classList.remove("soon");
+    document.getElementById("android-sub").textContent = "안드로이드";
+  } else {
+    btnAndroid.addEventListener("click", function (e) {
+      e.preventDefault();
+      notice.classList.add("show");
+    });
+  }
+
+  if (isIOS) {
+    btnIOS.classList.add("primary");
+    statusEl.textContent = "App Store로 이동하는 중…";
+    location.replace(IOS_URL);
+    setTimeout(function () { statusEl.textContent = "자동으로 안 열리면 아래 버튼을 눌러 주세요"; }, 1500);
+  } else if (isAndroid) {
+    if (ANDROID_LIVE) {
+      btnAndroid.classList.add("primary");
+      statusEl.textContent = "Google Play로 이동하는 중…";
+      location.replace(PLAY_URL);
+      setTimeout(function () { statusEl.textContent = "자동으로 안 열리면 아래 버튼을 눌러 주세요"; }, 1500);
+    } else {
+      notice.classList.add("show");
+    }
+  } else {
+    statusEl.textContent = "휴대폰에서 받아 주세요";
+  }
+</script>
+</body>
+</html>
